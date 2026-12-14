@@ -334,7 +334,7 @@ function computeState() {
   S.leaves = md >= 1105 || md < 501 ? 'bare' : md < 521 ? 'mouse' : md < 901 ? 'green' : md < 926 ? 'turning' : md < 1021 ? 'gold' : 'falling';
   S.flowers = md >= 415 && md <= 610; S.blueberries = md >= 705 && md <= 831; S.lingon = md >= 820 && md <= 1015;
   S.fallen = md >= 920 && md <= 1130; S.hibernate = md >= 1101 || md <= 415;
-  { const lq = /[?&]lights=(on|off)\b/.exec(location.search); S.xmas = lq ? lq[1] === 'on' : md >= 1220 || md <= 107; }   // Christmas lights on the birch: 20 Dec – 7 Jan (?lights=on|off to try them out of season)
+  { const lq = /[?&]lights=(on|off)\b/.exec(location.search); S.xmas = lq ? lq[1] === 'on' : md >= 1215 || md <= 107; }   // Christmas lights on the birch: 20 Dec – 7 Jan (?lights=on|off to try them out of season)
   S.fallenCol = ['#D9A33A', '#BF7430'];
   if (RMS.leaves) { if (!S.fallen && (S.leaves === 'green' || S.leaves === 'mouse')) S.fallenCol = ['#7C8C4E', '#8A9A55']; S.leaves = 'bare'; S.fallen = true; }   // rm leaves: all of them on the ground
   if (RMS.snow || dry()) S.snowGround = false;                             // rm snow · rm water (snow is water too)
