@@ -106,7 +106,7 @@ document.body.insertAdjacentHTML('beforeend', `
 
 <dialog class="f50 err" id="err" aria-labelledby="errMsg">
   <div class="err-img">
-    <div><p class="err-t">Error occurred</p><p class="err-msg" id="errMsg">Something went wrong. Maybe it's a bug. Maybe it's you. Maybe a cosmic ray flipped a bit. Who knows? Not you.</p></div>
+    <div><p class="err-t">Error occurred</p><p class="err-msg" id="errMsg">Something went wrong. Maybe it’s a bug. Maybe it’s you. Maybe a cosmic ray flipped a bit. Who knows? Not you.</p></div>
     <button type="button" class="err-b" id="errOk" autofocus>Try again later</button>
   </div>
 </dialog>
@@ -136,7 +136,7 @@ const TOS = (() => {
       'any Sufficiently Advanced Civilization',
       'the Spherical Cow (wherever situated in the Vacuum)', 
       'the Grant Committee', 
-      'Maxwell\'s Demon',
+      'Maxwell’s Demon',
       'the Neighbouring Cabin',
       'any entity caught in breach hereof',
     ],
@@ -292,7 +292,7 @@ const TOS = (() => {
       'any spare dimensions', 
       'the Hubble tension',
       'the error bars', 
-      'the reviewer\'s comments',  
+      'the reviewer’s comments',  
       'the speed of light (in a vacuum, or approximately)', 
       'the arrow of time',
       'all muon-neutrino interactions with the water in the Lake', 
@@ -318,7 +318,7 @@ const TOS = (() => {
       'one (1) Cow of Unit (1) Radius',
       'the next of kin of the Hedgehog',
       'the nearest postdoc',
-      'the neighbour\'s dog',
+      'the neighbour’s dog',
       'a Reasonable Water Creature'],
 
     // cond: a condition word — introduces a whole circumstance:  “…, {cond} {circ}.”
@@ -389,7 +389,7 @@ const TOS = (() => {
       'before the next solar maximum', 
       'by the end of the fiscal aeon',
       'no sooner than the heat death of the Universe and no later than the Big Crunch', 
-      'by next Tuesday (in the Claimant\'s rest frame)', 
+      'by next Tuesday (in the Claimant’s rest frame)', 
       'when pigs fly (as defined in Schedule 4)',
       'once the arXiv submission clears moderation', 
       'shortly after the deadline',
@@ -973,7 +973,7 @@ const TOS = (() => {
   const cap = t => t[0].toUpperCase() + t.slice(1);
   let answer = false;                                   // Article XLII: every number is 42 (see to42)
   let demon = false;                                    // Article DCLXVI: the Demon takes part in every clause (see demonClause)
-  const DEMON_NAME = 'Maxwell\'s Demon';
+  const DEMON_NAME = 'Maxwell’s Demon';
   const P = () => demon && Math.random() < 0.9 ? DEMON_NAME : Math.random() < 0.2 ? officer() : pick(W.party);   // someone who acts, the subject (now and then an official)
   const whoElse = () => { const r = Math.random(); return r < 0.2 ? officer() : r < 0.4 ? pick(W.being) : pick(W.party); };   // (never the Demon)
   const who = () => demon && Math.random() < 0.4 ? DEMON_NAME : whoElse();   // someone to act upon or answer to
@@ -1113,14 +1113,14 @@ const TOS = (() => {
     'Accept already.',
     'Consider the recommended option. It is not recommended for nothing.',
     'Nine (9) out of ten (10) dentists recommend skipping the rest.',
-    'Nobody reads licence agreements. Don\'t be a hero.',
+    'Nobody reads licence agreements. Don’t be a hero.',
     'One in three people keeps reading after this point. Are you the odd one out?',
     'Still here? The Fifty Dollars should have had an expiry date.',
     'You have now read more of this Agreement than its author.',
     'At this rate, you will reach the end of this Agreement shortly after the heat death of the Universe. Please plan accordingly.',
     'Your patience has been noted, and can be used against you.',
     'Achievement unlocked: none.',
-    'Don\'t you need a nap?',
+    'Don’t you need a nap?',
     'Reading on will not increase the cash prize. It will, however, increase the Agreement.',
     'Just one last article before the next one!',
     'Your lawyer would be proud. Your supervisor would not.',
@@ -1184,12 +1184,12 @@ const TOS = (() => {
     () => `If ${DEMON_NAME} is ever found to exist, the Second Law of Thermodynamics shall be deemed repealed; until then, it is deemed merely to have been strongly implied.`,
     () => `For the avoidance of doubt, ${DEMON_NAME} is neither a Party, an Officer nor a Hedgehog, and shall not ${pick(W.verb)} ${obj()}, ${cond()}.`,
     () => `The Claimant may ask ${DEMON_NAME} to ${deed()}; ${DEMON_NAME} shall refuse, on the grounds that the information is worth more than the work.`,
-    () => `All demons other than ${DEMON_NAME} are hereby excluded from this Agreement, with the exception of Laplace's Demon, who has known about this clause since ${pick(W.event)}.`,
+    () => `All demons other than ${DEMON_NAME} are hereby excluded from this Agreement, with the exception of Laplace’s Demon, who has known about this clause since ${pick(W.event)}.`,
     () => `${DEMON_NAME}, being ${pick(W.adj)}, shall ${deed()} ${when()}.`,
     () => `Entropy shall not decrease in any part of this Agreement, except where ${DEMON_NAME} is looking.`
   ];
   const DEVIL = [                                        // the first clauses of DCLXVI are always these (the Demon is in each of them)
-    `By accepting this Article the Claimant conveys, together with the Fifty Dollars, all right, title and interest in the Claimant's soul, whether or not one is found to exist, to ${DEMON_NAME}, who shall hold it in escrow, sorted by temperature, until the end of the Claimant's natural term.`,
+    `By accepting this Article the Claimant conveys, together with the Fifty Dollars, all right, title and interest in the Claimant’s soul, whether or not one is found to exist, to ${DEMON_NAME}, who shall hold it in escrow, sorted by temperature, until the end of the Claimant’s natural term.`,
     `This Agreement is hereby sealed in blood, to be supplied by the Claimant in triplicate; where blood is unavailable, red ink, strong tomato soup or a nearly empty printer cartridge shall be accepted, and ${DEMON_NAME} shall admit through the door only the warm drops.`,
     `Any sudden chill, flickering of candles or distant laughter experienced while reading this Article shall not constitute a breach of this Agreement, being included in the price; ${DEMON_NAME}, as keeper of the door, shall be deemed responsible for the draught.`
   ];
@@ -1285,7 +1285,7 @@ $('#tosNo').addEventListener('click', () => { close_(tos); if (!CL.terms) say('m
 $('#tosYes').addEventListener('click', () => {
   const pct = parseFloat(($('#tosProg').textContent.match(/[\d.]+/) || ['0'])[0]);
   close_(tos); CL.terms = true;
-  say('mTerms', pct > 2 ? `accepted without reading. (you read ${pct}%. that doesn't count.)` : 'accepted without reading. a wise choice.', 'ok');
+  say('mTerms', pct > 2 ? `accepted without reading. (you read ${pct}%. that doesn’t count.)` : 'accepted without reading. a wise choice.', 'ok');
   $('#cTerms').textContent = 'Read again…'; $('#robot').hidden = false; capNew(); check();
 });
 tos.addEventListener('click', e => { if (e.target === tos) close_(tos); });
@@ -1333,7 +1333,7 @@ $('#cDob').addEventListener('input', e => {
     else if (ms < Date.UTC(1890, 0, 1)) say('mDob', 'congratulations on your longevity, but this offer is only for <i>young</i> researchers.', 'bad');
     else {
       CL.dob = true; const retro = mercuryRetrograde(Date.now());
-      say('mDob', `that's ${d.toUTCString().slice(5, 22)} UTC. lucky day for ${sign(d)}: Mercury is ${retro ? 'retrograde' : 'prograde'}, so you get 20% off! (now it's $40)`, 'ok');
+      say('mDob', `that’s ${d.toUTCString().slice(5, 22)} UTC. lucky day for ${sign(d)}: Mercury is ${retro ? 'retrograde' : 'prograde'}, so you get 20% off! (now it’s $40)`, 'ok');
       $('#prize').textContent = '$40';
     }
   }
@@ -1344,7 +1344,7 @@ $('#cSkip').addEventListener('input', e => {
   const v = e.target.value.trim(), n = /^\d+$/.test(v) ? +v : NaN, last = RV.store.get('skipLast', null); CL.skip = false;
   if (!v) say('mSkip', '');
   else if (!isFinite(n)) say('mSkip', 'a whole number of skips, please. (half-skips are called plunks.)', 'bad');
-  else if (last == null) { CL.skip = true; say('mSkip', 'we have no record of you throwing a stone, so we\'ll take your word for it. <a href="index.html">throw one?</a>', 'ok'); }
+  else if (last == null) { CL.skip = true; say('mSkip', 'we have no record of you throwing a stone, so we’ll take your word for it. <a href="index.html">throw one?</a>', 'ok'); }
   else if (n !== last) say('mSkip', `our records show ${last}. please be honest.`, 'bad');
   else { CL.skip = true; say('mSkip', last === 0 ? 'zero. honest, at least.' : last > 7 ? 'verified. impressive.' : 'verified.', 'ok'); }
   check();
@@ -1355,7 +1355,7 @@ $('#cSpin').addEventListener('input', e => {
   if (!v) say('mSpin', '');
   else if (!isFinite(a)) say('mSpin', 'a number, please: the dimensionless spin, between −1 and 1.', 'bad');
   else if (Math.abs(a) >= 1) say('mSpin', a === 1 || a === -1 ? 'exactly maximal? the Universe forbids it (and so does this form).' : 'naked singularities are not accepted. |a| must be below 1.', 'bad');
-  else { CL.spin = true; say('mSpin', a > 0.998 ? 'beyond the Thorne limit, but we\'ll allow it.' : a > 0.9 ? 'bold. some papers agree with you.' : a < 0 ? 'retrograde? an interesting choice.' : 'accepted. (the literature can\'t agree either.)', 'ok'); }
+  else { CL.spin = true; say('mSpin', a > 0.998 ? 'beyond the Thorne limit, but we’ll allow it.' : a > 0.9 ? 'bold. some papers agree with you.' : a < 0 ? 'retrograde? an interesting choice.' : 'accepted. (the literature can’t agree either.)', 'ok'); }
   check();
 });
 // the three numbers on the back of the card: never kept — the moment there are three, they're wiped, with a word of advice
@@ -1367,7 +1367,7 @@ $('#cBack').addEventListener('input', e => {
 });
 
 /* ---------- not a robot: a photoelectron track on a gas pixel detector's hexagonal grid (as in IXPE). The electron leaves the
-   absorption point (where the Auger electron leaves a small blob) in a direction that carries the X-ray's polarization, scatters
+   absorption point (where the Auger electron leaves a small blob) in a direction that carries the X-ray’s polarization, scatters
    more and more as it slows, and stops in a dense Bragg peak. Draw its initial direction: within 20° (as an axis) passes. ---------- */
 const cap = $('#cap'), cx = cap.getContext('2d'); let TR = null, drag = null, capBusy = false;
 function capSize() { const r = cap.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); cap.width = Math.round(r.width * dpr); cap.height = Math.round(r.height * dpr); cx.setTransform(dpr, 0, 0, dpr, 0, 0); return [r.width, r.height]; }
@@ -1418,7 +1418,7 @@ cap.addEventListener('pointerup', () => {
   const shown = a => Math.round(((-a * 180 / Math.PI) % 180 + 180) % 180);                                      // as an angle on the sky: counter-clockwise from the right
   if (err < 1) { capBusy = true; drawCap(d, true); say('mCap', `<b>ROBOT DETECTED.</b> off by only ${err.toFixed(2)}°. no human draws like that. free money is for humans only. try again, more sloppily.`, 'bad');   // too good to be human
     setTimeout(() => { capBusy = false; capNew(); }, 3200); }
-  else if (err <= 20) { CL.robot = true; drawCap(d, true); say('mCap', err < 3 ? `not a robot, but suspiciously close (off by ${err.toFixed(1)}°). we're keeping an eye on you.` : `not a robot. (off by ${err.toFixed(0)}°; a robot would have been more precise.)`, 'ok'); check(); }
+  else if (err <= 20) { CL.robot = true; drawCap(d, true); say('mCap', err < 3 ? `not a robot, but suspiciously close (off by ${err.toFixed(1)}°). we’re keeping an eye on you.` : `not a robot. (off by ${err.toFixed(0)}°; a robot would have been more precise.)`, 'ok'); check(); }
   else { capBusy = true; drawCap(d, true); say('mCap', `the electron set off at ${shown(TR.phi)}°; you drew ${shown(ua)}°. the track bends after the first few hundred microns and the Bragg peak is where it ends. easy to be fooled. another one…`, 'bad');
     setTimeout(() => { capBusy = false; capNew(); }, 2400); }
 });

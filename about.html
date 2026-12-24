@@ -22,9 +22,9 @@
 <link rel="icon" href="assets/images/favicon/hedgehog.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" href="assets/images/favicon/hedgehog-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/images/favicon/hedgehog-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Cormorant+SC:wght@500;600;700&family=DM+Mono:wght@400;500&display=swap">
+<meta name="theme-color" content="#F1E9D6">
+<link rel="preload" href="assets/fonts/cormorant-garamond-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/cormorant-sc-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="book.css">
 <style>
@@ -59,7 +59,7 @@ section.ch#about{padding-top:57.6px}
 .prose{max-width:36em}
 .prose p{margin:0 0 .9em}
 .prose p:first-child{font-size:1.12em;line-height:1.45}
-.prose p:first-child::first-letter{float:left;font-size:3.5em;line-height:.8;padding:.08em .1em .02em .06em;margin:.04em .12em 0 0;background:var(--peach);color:var(--ink);font-weight:600}
+.prose p:first-child::first-letter{float:left;font-size:3.5em;line-height:.8;padding:.08em .1em .02em .06em;margin:.04em .1em 0 0;background:var(--peach);color:var(--ink);font-weight:600}
 
 /* the bio so far: places, years, one line each, with their links */
 .route{list-style:none;margin:0;padding:0 0 0 2px;max-width:40em;position:relative}
@@ -80,17 +80,15 @@ section.ch#about{padding-top:57.6px}
 .offduty figcaption small{display:block;margin-top:2px;font-family:var(--serif);font-style:italic;font-weight:500;font-size:13.5px;letter-spacing:0;color:var(--ink-2)}
 @media (max-width:810px){.route-body{grid-template-columns:minmax(0,1fr)}.offduty{justify-self:start;max-width:234px}}
 
-/* contact: the tear-off tabs are the only list of addresses on the page */
+/* contact: the tear-off tabs are the only list of addresses on the page; every line starts at the free end of its tab */
 .contact .lede{max-width:36em;margin:0 0 .3em}
 .contact .office{margin:0;color:var(--ink-2);font-size:.92em}
 .notice{position:relative;margin:23.4px 0 0;max-width:738px;background:var(--peach-3);padding:14.4px 0 0;box-shadow:0 1px 0 rgba(0,0,0,.03),0 16.2px 27px -23.4px rgba(30,30,50,.6)}
-.notice-h{margin:0 16.2px 12.6px;display:flex;justify-content:space-between;align-items:baseline;gap:10.8px;flex-wrap:wrap}
-.notice-h b{font-family:var(--sc);font-weight:700;font-size:18px;letter-spacing:.14em}
-.notice-h span{font-style:italic;color:var(--ink-2);font-size:14.4px}
+.notice-h{margin:0 16.2px 12.6px;font-family:var(--sc);font-weight:700;font-size:18px;letter-spacing:.14em}
 .tabs{list-style:none;margin:0;padding:0;display:flex;border-top:1.5px dashed var(--ink);min-height:262.8px}
 .tabs li{flex:1 1 0;min-width:0;position:relative;border-right:1.5px dashed var(--ink)}
 .tabs li:last-child{border-right:0}
-.tab{position:absolute;left:0;right:0;top:0;height:262.8px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink);background:var(--peach-3);transform-origin:50% 0;-webkit-tap-highlight-color:transparent}
+.tab{position:absolute;left:0;right:0;top:0;height:262.8px;padding-bottom:18px;display:flex;align-items:flex-end;justify-content:center;text-decoration:none;color:var(--ink);background:var(--peach-3);transform-origin:50% 0;-webkit-tap-highlight-color:transparent}
 .tab .v{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:600;font-size:15.3px;letter-spacing:.01em;white-space:nowrap}
 .tab .v small{display:block;font-family:var(--sc);font-size:11.7px;font-weight:600;letter-spacing:.16em;color:var(--ink-2);margin-left:3.6px}
 .tab:hover{background:#F7E6D6}
@@ -109,11 +107,12 @@ html.rv-reduced .tab.regrow{animation:none}
 .stub .v{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:600;white-space:nowrap;color:var(--ink-2);opacity:.9;letter-spacing:.01em}
 html.rv-reduced .tab.torn{animation:none;opacity:.3}
 @media (prefers-reduced-motion:reduce){.tab.torn{animation:none;opacity:.3}}
-@media (max-width:576px){.tabs{flex-wrap:wrap;border-top:0;min-height:0}.tabs li{flex:0 0 20%;height:252px;border-top:1.5px dashed var(--ink)}.tabs li:nth-child(5n){border-right:0}.tabs li:nth-child(n+6){margin-top:12.6px}.tab{height:252px}.tab .v,.stub{font-size:13.1px}.tab .v small{font-size:10.3px;letter-spacing:.1em}.notice-h b{font-size:15.3px}}
+@media (max-width:576px){.tabs{flex-wrap:wrap;border-top:0;min-height:0}.tabs li{flex:0 0 20%;height:252px;border-top:1.5px dashed var(--ink)}.tabs li:nth-child(5n){border-right:0}.tabs li:nth-child(n+6){margin-top:12.6px}.tab{height:252px}.tab .v,.stub{font-size:13.1px}.tab .v small{font-size:10.3px;letter-spacing:.1em}.notice-h{font-size:15.3px}}
 
 /* under the tabs: the CV, and the legacy $50 (kept for the connoisseurs) — a matched pair of buttons */
-.acts{display:flex;flex-wrap:wrap;gap:12.6px;margin:21.6px 0 0}
+.acts{display:flex;flex-wrap:wrap;gap:12.6px;margin:21.6px 0 14.4px}
 .act{display:inline-flex;align-items:center;justify-content:center;min-width:9.5em;font:inherit;font-family:var(--sc);font-weight:700;letter-spacing:.08em;font-size:13.5px;line-height:1.2;color:var(--ink);background:var(--peach);border:1px solid var(--ink);border-radius:2px;padding:5.4px 14.4px 6.3px;cursor:pointer;text-decoration:none;box-shadow:2px 2px 0 var(--ink)}
+.act .arr{font:400 .9em var(--rv-mono);letter-spacing:0;margin-left:.5em}
 .act:hover{background:#EDCFB5;color:var(--ink)}
 .act:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
 .act:focus-visible{outline:2px solid var(--ink);outline-offset:2.7px}
@@ -121,7 +120,7 @@ html.rv-reduced .tab.torn{animation:none;opacity:.3}
 </head>
 <body data-page="about">
 <a class="rv-skip" href="#about">Skip to content</a>
-<div class="rh">
+<header class="rh">
   <div class="rh-bar">
     <a class="rh-t" href="#top">Loktev · About</a>
     <nav class="rh-nav" id="rhNav" aria-label="Sections of this page">
@@ -130,7 +129,7 @@ html.rv-reduced .tab.torn{animation:none;opacity:.3}
       <a href="#route"><span class="n">iii</span>The bio so far</a>
     </nav>
   </div>
-</div>
+</header>
 
 <main class="wrap" id="top">
   <h1 class="rv-sr">Vladislav Loktev: about</h1>
@@ -142,8 +141,8 @@ html.rv-reduced .tab.torn{animation:none;opacity:.3}
         <figcaption>Dr. Vladislav Loktev</figcaption>
       </figure>
       <div class="prose" id="prose">
-        <p>Ahoj, I'm Vlad!</p>
-        <p>Since October 2026 I have been a postdoctoral researcher at the <a href="https://astro.cas.cz/" target="_blank" rel="noopener">Astronomical Institute of the Czech Academy of Sciences</a>, working on spectral and timing modelling of X-ray binaries and their connection to relativistic plasma physics as a member of <a href="https://expand-plasma.eu/wg4.html" target="_blank" rel="noopener">Working Group 4 of the EXPAND COST Action</a>. More personal history <a href="about.html#route">below</a>.</p>
+        <p>Ahoj, I’m Vlad!</p>
+        <p>Since October 2026 I have been a postdoctoral researcher at the <a href="https://astro.cas.cz/" target="_blank" rel="noopener">Astronomical Institute of the Czech Academy of Sciences</a>, working on spectral and timing modelling of X-ray binaries and their connection to relativistic plasma physics as a member of <a href="https://expand-plasma.eu/wg4.html" target="_blank" rel="noopener">Working Group 4 of the EXPAND COST Action</a>. More personal history <a href="#route">below</a>.</p>
         <p>Broadly, I work on black hole and neutron star X-ray binaries, and I try to bridge what we observe with what our models predict: radiative transfer and Comptonization in hot atmospheres, numerical simulations of magnetized plasma turbulence, and ray-tracing of polarized X-rays. More about my scientific projects, papers, slides and career is on the <a href="research.html">research page</a>.</p>
         <p>In my free time I like to relax in a sauna by a lake about once a week. Recently I took up bouldering (I currently climb 6a confidently). Besides astrophysics I have some recreational interests in maths, as you may notice in a not-so-secret corner of this site. I also enjoy playing the piano, the guitar/ukulele, and other random instruments, although I am progressively losing those skills.</p>
       </div>
@@ -155,48 +154,37 @@ html.rv-reduced .tab.torn{animation:none;opacity:.3}
     <p class="lede">E-mail works best.</p>
     <p class="office">Office: <span id="office"><noscript>Room 207, Boční II 1401/1, Astronomical Institute of the Czech Academy of Sciences</noscript></span></p>
     <div class="notice">
-      <div class="notice-h"><b>Take a tab.</b>
-      </div>
+      <p class="notice-h">Take a tab.</p>
       <ul class="tabs" id="tabs" aria-label="Tear-off contact tabs"></ul>
       <noscript><p>E-mail: loktev.astro (at) gmail.com, or loktev (at) asu.cas.cz · <a href="https://github.com/belliavesha">GitHub</a> · <a href="https://orcid.org/0000-0001-6894-871X">ORCID</a> · <a href="https://telegram.me/belliavesha">Telegram</a></p><style>#get50{display:none}</style></noscript>
     </div>
     <div class="acts">
-      <a class="act" href="assets/pdfs/CV_Loktev.pdf" target="_blank" rel="noopener">See CV ↗</a>
+      <a class="act" href="assets/pdfs/CV_Loktev.pdf" target="_blank" rel="noopener">See CV <span class="arr" aria-hidden="true">↗</span></a>
       <button class="act" type="button" id="get50">Get $50</button>
     </div>
   </section>
 
   <section class="ch" id="route" aria-labelledby="h-route">
-    <div class="ch-h"><span class="num">III.</span><h2 id="h-route">The bio so far</h2>
-    </div>
+    <div class="ch-h"><span class="num">III.</span><h2 id="h-route">The bio so far</h2></div>
     <div class="route-body">
       <ol class="route" id="routeList"></ol>
       <figure class="offduty" id="offduty">
         <div class="plate"><div class="pic"><canvas id="piano" role="img" aria-label="Vlad with long hair and glasses, singing at a piano set up on a river embankment."></canvas></div></div>
-        <figcaption>
-          <small>
-          A princess
-        </small>
-            singing to a piano by the water
-        </figcaption>
+        <figcaption><small>A princess</small> singing to a piano by the water</figcaption>
       </figure>
     </div>
   </section>
-  <footer class="colo"><span class="orn" aria-hidden="true">❦</span>
-  </footer>
+  <footer class="colo"><span class="orn" aria-hidden="true">❦</span></footer>
 </main>
-
-
 
 <script src="data.js"></script>
 <script src="site.js"></script>
-<script src="fifty.js"></script>
+<script src="engrave.js"></script>
 <script>
-/* about. The route and the tabs from data.js (the prose is above, in the page); the frontispiece engraved with the research page's burin. */
+/* about. The route and the tabs from data.js (the prose is above, in the page); the two plates by engrave.js. */
 (() => {
 'use strict';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const md = SITE.md, esc = RV.esc;
 
 /* ---------- the text ---------- */
@@ -221,92 +209,24 @@ $$('.tab').forEach(a => a.addEventListener('click', e => {
 }));
 RV.register('tear', () => { const a = $$('.tab').find(x => !x.classList.contains('torn')); if (!a) return ['no tabs left. give them a few seconds to grow back.']; a.scrollIntoView({ block: 'center' }); a.click(); return ['rrrip.']; }, { hidden: true });
 
-/* ---------- the frontispiece: the photo, re-engraved in ink-blue on a peach plate ----------
-   The still is frame 01 of the nod sequence; the nod stays off until the photo is replaced. */
-const PORTRAIT = 'assets/images/madheadshot.jpeg';
-const cv = $('#por');
-let PIX = null;
-function load() { return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = PORTRAIT; }); }
-function engravePortrait() {
-  if (!PIX) return;
-  const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1), w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
-  if (w < 20 || PIX.done === w + 'x' + h) return; PIX.done = w + 'x' + h;   // (a resize that kept the size: nothing to do)
-  cv.width = w; cv.height = h;
-  const c = cv.getContext('2d'), img = c.createImageData(w, h), d = img.data, P = 2.6 * dpr, aa = P / 2.1;
-  const ink = [43, 49, 66], bg = [231, 196, 166];
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-    const u = x / w, v = y / h, sx = Math.min(PIX.w - 1, u * PIX.w | 0), sy = Math.min(PIX.h - 1, (0.02 + v * 0.93) * PIX.h | 0);
-    const l = PIX.L[sy * PIX.w + sx], dk = 1 - l, i = (y * w + x) * 4;
-    // lines follow the form a little (bent by the tone), cross-hatching in the shadows
-    const p = (y + 5 * dpr * Math.sin(x / (38 * dpr)) + 7 * dpr * l) / P, q = (x * 0.72 + y * 0.7) / P;
-    let a = 0;
-    if (dk > 0.03) { const wid = Math.min(1, Math.pow(dk, 0.92) * 1.06), f1 = p - Math.floor(p), t1 = Math.abs(f1 - 0.5) * 2; let c1 = clamp((wid - t1) * aa + 0.5); let c2 = 0; if (dk > 0.58) { const w2 = Math.min(0.85, (dk - 0.58) / 0.42 * 0.9), f2 = q - Math.floor(q); c2 = clamp((w2 - Math.abs(f2 - 0.5) * 2) * aa + 0.5); } a = Math.max(c1, c2); }
-    const edge = Math.min(1, u / 0.04, (1 - u) / 0.04, v / 0.03, (1 - v) / 0.03);        // a soft vignette at the plate's edge
-    a *= clamp(edge);
-    d[i] = bg[0] + (ink[0] - bg[0]) * a; d[i + 1] = bg[1] + (ink[1] - bg[1]) * a; d[i + 2] = bg[2] + (ink[2] - bg[2]) * a; d[i + 3] = 255;
-  }
-  c.putImageData(img, 0, 0);
-}
-(async () => {
-  try {
-    const im = await load(), w = 224, h = 304, tc = document.createElement('canvas'); tc.width = w; tc.height = h;
-    const x = tc.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, w, h);
-    const px = x.getImageData(0, 0, w, h).data, L = new Float32Array(w * h), hist = new Uint32Array(256);
-    for (let i = 0, k = 0; i < px.length; i += 4, k++) { const l = .299 * px[i] + .587 * px[i + 1] + .114 * px[i + 2]; L[k] = l / 255; hist[l | 0]++; }
-    let acc = 0, lo = 0, hi = 255; for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc < w * h * .02) lo = v; if (acc < w * h * .9) hi = v; }
-    for (let k = 0; k < L.length; k++) L[k] = Math.pow(clamp((L[k] - lo / 255) / Math.max(.1, (hi - lo) / 255)), 0.9);
-    PIX = { w, h, L }; engravePortrait();
-  } catch (e) { const im = document.createElement('img'); im.src = PORTRAIT; im.alt = cv.getAttribute('aria-label'); cv.replaceWith(im); }
-})();
-/* ---------- off the clock: the piano photo, engraved the same way (cover-cropped around a focus point) ---------- */
-const PIANO = { src: 'assets/images/piano.jpg', zoom: 0.995, fx: 0.5, fy: 1, tone: 0.8061, local: 1.1, bend: 2 };
-// zoom < 1 crops tighter · fx, fy: where the crop sits (0–1) · tone: gamma · local: how much the shadows are lifted against their surroundings · bend: px the lines follow the tone
-const pcv = $('#piano');
-function engravePiano() {
-  const im = PIANO.img; if (!im) return;
-  const r = pcv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1), w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
-  if (w < 20 || PIANO.done === w + 'x' + h) return; PIANO.done = w + 'x' + h;
-  const iw = im.naturalWidth, ih = im.naturalHeight, ar = w / h;
-  let sw = iw, sh = iw / ar; if (sh > ih) { sh = ih; sw = ih * ar; } sw *= PIANO.zoom; sh *= PIANO.zoom;
-  const sx = clamp((iw - sw) * PIANO.fx, 0, iw - sw), sy = clamp((ih - sh) * PIANO.fy, 0, ih - sh);
-  const tc = document.createElement('canvas'); tc.width = w; tc.height = h;
-  const x = tc.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(im, sx, sy, sw, sh, 0, 0, w, h);
-  const px = x.getImageData(0, 0, w, h).data, L = new Float32Array(w * h), hist = new Uint32Array(256);
-  for (let i = 0, k = 0; i < px.length; i += 4, k++) { const l = .299 * px[i] + .587 * px[i + 1] + .114 * px[i + 2]; L[k] = l / 255; hist[l | 0]++; }
-  // local contrast: the photo is hazy, so each pixel is pushed away from a heavily blurred copy of itself (drawn tiny, then scaled up)
-  const bw = Math.max(4, Math.round(w / 14)), bh = Math.max(4, Math.round(h / 14)), bc = document.createElement('canvas'); bc.width = bw; bc.height = bh;
-  const bx = bc.getContext('2d'); bx.imageSmoothingQuality = 'high'; bx.drawImage(tc, 0, 0, bw, bh);
-  x.clearRect(0, 0, w, h); x.imageSmoothingQuality = 'high'; x.drawImage(bc, 0, 0, w, h);
-  const bp = x.getImageData(0, 0, w, h).data; hist.fill(0);
-  for (let i = 0, k = 0; i < bp.length; i += 4, k++) { const b = (.299 * bp[i] + .587 * bp[i + 1] + .114 * bp[i + 2]) / 255; L[k] = clamp(L[k] + PIANO.local * (L[k] - b)); hist[L[k] * 255 | 0]++; }
-  let acc = 0, lo = 0, hi = 255; for (let q = 0; q < 256; q++) { acc += hist[q]; if (acc < w * h * .02) lo = q; if (acc < w * h * .9) hi = q; }
-  const g = 0.9 * PIANO.tone; for (let k = 0; k < L.length; k++) L[k] = Math.pow(clamp((L[k] - lo / 255) / Math.max(.1, (hi - lo) / 255)), g);
-  pcv.width = w; pcv.height = h;
-  const c = pcv.getContext('2d'), img = c.createImageData(w, h), d = img.data, P = 2.5 * dpr, aa = P / 2.1;
-  const ink = [43, 49, 66], bg = [231, 196, 166];
-  for (let y = 0; y < h; y++) for (let xx = 0; xx < w; xx++) {
-    const k = y * w + xx, l = L[k], dk = 1 - l, i = k * 4;
-    const p = (y + 3 * dpr * Math.sin(xx / (38 * dpr)) + PIANO.bend * dpr * l) / P, q = (xx * 0.72 + y * 0.7) / P;
-    let a = 0;
-    if (dk > 0.03) { const wid = Math.min(1, Math.pow(dk, 0.92) * 1.06), t1 = Math.abs(p - Math.floor(p) - 0.5) * 2; let c2 = 0; if (dk > 0.6) { const w2 = Math.min(0.85, (dk - 0.6) / 0.4 * 0.9); c2 = clamp((w2 - Math.abs(q - Math.floor(q) - 0.5) * 2) * aa + 0.5); } a = Math.max(clamp((wid - t1) * aa + 0.5), c2); }
-    const u = xx / w, v = y / h; a *= clamp(Math.min(1, u / 0.03, (1 - u) / 0.03, v / 0.025, (1 - v) / 0.025));   // the same soft edge as the portrait
-    d[i] = bg[0] + (ink[0] - bg[0]) * a; d[i + 1] = bg[1] + (ink[1] - bg[1]) * a; d[i + 2] = bg[2] + (ink[2] - bg[2]) * a; d[i + 3] = 255;
-  }
-  c.putImageData(img, 0, 0);
-}
-{ // engraved only when the route comes near the screen
+/* ---------- the two plates: photographs, engraved in ink-blue on peach (engrave.js; its header explains the options) ---------- */
+RV.engraving($('#por'), 'assets/images/madheadshot.jpeg', { zoom: 0.96, fy: 0.4, pitch: 2.6, wave: [5, 38, 0], bend: 7, cross: 0.58, edge: 0.04 });
+{ // the piano is engraved only when the bio comes near the screen
   const io = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; io.disconnect();
-    const im = new Image(); im.onload = () => { PIANO.img = im; try { engravePiano(); } catch (e) { fallback(); } }; im.onerror = fallback; im.src = PIANO.src;
-    function fallback() { const i = document.createElement('img'); i.src = PIANO.src; i.alt = pcv.getAttribute('aria-label'); pcv.replaceWith(i); PIANO.img = null; }
+    RV.engraving($('#piano'), 'assets/images/piano.jpg', { zoom: 0.995, fy: 1, tone: 0.8061, local: 1.1, wave: [3, 38, 0], bend: 2, edge: 0.03 });
   }, { rootMargin: '500px 0px' });
   io.observe($('#offduty'));
 }
-let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { engravePortrait(); engravePiano(); }, 150); });
 
-/* sub-navigation: mark the section in view */
-const navA = $$('#rhNav a');
-const spy = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) navA.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id)); }), { rootMargin: '-40% 0px -55% 0px' });
-$$('section.ch').forEach(s => spy.observe(s));
+/* ---------- the $50: a long joke, so its script comes only when someone reaches for the button ---------- */
+{ const b = $('#get50'); let asked = false;
+  const fetch50 = () => { if (asked) return; asked = true;
+    const s = document.createElement('script'); s.src = 'fifty.js'; s.onload = () => { b.dataset.ready = 1; if (b.dataset.want) b.click(); }; s.onerror = () => { asked = false; }; document.body.appendChild(s); };
+  b.addEventListener('pointerenter', fetch50); b.addEventListener('focus', fetch50);
+  b.addEventListener('click', () => { if (!b.dataset.ready) { b.dataset.want = 1; fetch50(); } });
+}
+
+RV.keep($('main')); RV.runningHead($('#rhNav'));
 if (/[?&]debug\b/.test(location.search)) window.__ab = { tabs: () => $$('#tabs li').map(li => li.className === 'gone' ? 'STUB ' + li.textContent : li.textContent) };
 })();
 </script>

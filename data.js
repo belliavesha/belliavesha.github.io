@@ -32,11 +32,11 @@ window.SITE = {
 
   /* ---------- "psst — have a look": the note on the birch (and `fortune`) ---------- */
   psst: [
-    { text: '4U 1538-52: an X-ray pulsar whose polarization angle won\'t behave. See [the paper](pdf:2025_AA_Loktev_4U1538.pdf) or the [talk at EAS 2025](pdf:EAS_4U1538.pdf).' },
-    { text: 'Ray-tracing a Kerr black hole\'s disc, minus the ray-tracing part: [<span class="sc">artpol</span> paper](pdf:2023_Loktev_ARTPOL.pdf) and [the Mondragone slides about it](pdf:Mondragone2022Loktev.pdf)'},
+    { text: '4U\u00a01538-52: an X-ray pulsar whose polarization angle won’t behave. See [the paper](pdf:2025_AA_Loktev_4U1538.pdf) or the [talk at EAS 2025](pdf:EAS_4U1538.pdf).' },
+    { text: 'Ray-tracing a Kerr black hole’s disc, minus the ray-tracing part: [<span class="sc">artpol</span> paper](pdf:2023_Loktev_ARTPOL.pdf) and [the Mondragone slides about it](pdf:Mondragone2022Loktev.pdf).' },
     { text: 'Simple formulae to build an image of an accretion flow in the Schwarzschild metric: see the appendix of [my paper](pdf:2022_AA_Loktev_Pol_Schwarzschild.pdf).' },
-    { text: 'Spin a neutron star fast enough and it squashes. [Here\'s what that does to its polarized light](pdf:2020_AA_Loktev_oblate_pol.pdf).' },
-    { text: 'Spin a pulsar to see how [the magnetosphere guides the polarization of the light passing through it](page:research.html#plate3), or [how, in observations, it absolutely doesn\'t](pdf:EAS_4U1538.pdf).' },
+    { text: 'Spin a neutron star fast enough and it squashes. [Here’s what that does to its polarized light](pdf:2020_AA_Loktev_oblate_pol.pdf).' },
+    { text: 'Spin a pulsar to see how [the magnetosphere guides the polarization of the light passing through it](page:research.html#plate3), or [how, in observations, it absolutely doesn’t](pdf:EAS_4U1538.pdf).' },
     { text: '[Slides from Cork (EAS 2025)](pdf:EAS_WMNS.pdf), on modelling the polarization of accreting millisecond pulsars.' },
     { text: '[Slides from EXACTUS 2024](pdf:Loktev_EXACTUS.pdf): a whole PhD in one short talk, for exact-science students.' },
     { text: '[The award-winning poster](pdf:HEPROVIII_poster.pdf): plasma turbulence that survives fast synchrotron cooling.' },
@@ -51,14 +51,14 @@ window.SITE = {
     { text: 'See [my publications on ADS](' + ADS + ').' },
     { text: 'Code, experiments and odd little tools on [my GitHub](https://github.com/belliavesha).' },
     { text: 'A beats B, B beats C, C beats A. [A note on the best intransitive dice](pdf:Random_variable_regular_tournaments.pdf).' },
-    { text: 'Spin a black hole up to 0.8 and [watch its disc change.](page:research.html#plate2).' },
-    { text: 'Does a $50 giveaway sound too good to be true? It is. [Just fill in the form on my about-me page](page:about.html#contact).'},
-    {text: 'You are doing better than you think.'},
-    {text: 'All models are wrong, but some of them are useful.'},
-    {text: 'Rest is productive.'},
-    {text: 'Done is better than perfect.'},
-    {text: 'Progress isn\'t linear.'},
-    {text: 'Stay hydrated.'}
+    { text: 'Spin a black hole up to 0.8 and [watch its disc change](page:research.html#plate2).' },
+    { text: 'Does a $50 giveaway sound too good to be true? It is. [Just fill in the form on my about-me page](page:about.html#contact).' },
+    { text: 'You are doing better than you think.' },
+    { text: 'All models are wrong, but some of them are useful.' },
+    { text: 'Rest is productive.' },
+    { text: 'Done is better than perfect.' },
+    { text: 'Progress isn’t linear.' },
+    { text: 'Stay hydrated.' }
   ],
 
   /* ---------- Research, chapter I ---------- */
@@ -74,7 +74,7 @@ window.SITE = {
 
   /* ---------- selected papers (newest first; the order here is the order on the page) ---------- */
   papers: [
-    { year: 2025, title: 'Exploring polarization and geometry in the X-ray pulsar 4U 1538-52',
+    { year: 2025, title: 'Exploring polarization and geometry in the X-ray pulsar 4U\u00a01538-52',
       authors: 'V. Loktev, S. V. Forsblom, S. S. Tsygankov, J. Poutanen, A. A. Mushtukov, et al.', venue: 'A&A 698, A22',
       pdf: '2025_AA_Loktev_4U1538.pdf', ads: 'https://ui.adsabs.harvard.edu/abs/2025A%26A...698A..22L/abstract', plate: 'III' },
     { year: 2024, title: '<span class="sc">artpol</span>: Analytical ray-tracing method for spectro-polarimetric properties of accretion disks around Kerr black holes',
@@ -95,7 +95,7 @@ window.SITE = {
 
   /* ---------- talks & posters (newest first) ---------- */
   talks: [
-    { date: 'June 2025', title: 'Exploring polarization and geometry in the X-ray pulsar 4U 1538-52', kind: 'contributed talk',
+    { date: 'June 2025', title: 'Exploring polarization and geometry in the X-ray pulsar 4U\u00a01538-52', kind: 'contributed talk',
       venue: 'EAS 2025, Cork, Ireland · 23–27 June', summary: 'the latest IXPE results, a polarization angle that behaves unusually across energy bands, and what that means for the geometry.',
       material: { label: 'slides', url: 'pdf:EAS_4U1538.pdf' } },
     { date: 'June 2025', title: 'Theoretical approaches to modeling the polarization from accreting millisecond pulsars', kind: 'contributed talk',
@@ -124,22 +124,22 @@ window.SITE = {
   path: [
     { when: 'from Oct 2026', short: '2026 –', place: 'Astronomical Institute, Czech Academy of Sciences', city: 'Prague, Czechia', now: true,
       brief: 'here and now: see above.',
-      text: 'Postdoc with [Michal Dovčiak](https://astro.cas.cz/people/michal-dovciak) - spectro-polarimetric and timing properties of X-ray binaries and the plasma physics underneath.' },
+      text: 'Postdoc with [Michal Dovčiak](https://astro.cas.cz/people/michal-dovciak): spectro-polarimetric and timing properties of X-ray binaries and the plasma physics underneath.' },
     { when: '2025–2026', short: '2025 – 26', place: 'Newcastle University (& Durham)', city: 'Newcastle, UK',
       brief: 'independent guest postdoc with [Adam Ingram](https://adingram.bitbucket.io/) on [X-MAPS](https://adingram.bitbucket.io/xmaps.html): the timing of black hole binaries; a research-abroad grant of the Finnish Academy of Science and Letters.',
       text: 'Independent guest postdoc with [Adam Ingram](https://adingram.bitbucket.io/) on the [X-MAPS](https://adingram.bitbucket.io/xmaps.html) project: timing of black hole X-ray binaries. Funded by a research-abroad grant of the Finnish Academy of Science and Letters.' },
     { when: '2024–2025', short: '2024 – 25', place: 'University of Helsinki', city: 'Helsinki, Finland',
-      brief: 'non-military (civilian) service in [Joonas Nättilä\'s plasma group](https://natj.github.io/group/) at the [University of Helsinki](https://www.helsinki.fi/en/about-us/people/people-finder/vladislav-loktev-9496333): ILLUMINATOR and the code <i>runko</i>.',
-      text: 'Non-military (civilian) service in Joonas Nättilä\'s [Computational Plasma Astrophysics group](https://natj.github.io/group/): the ILLUMINATOR project, developing the simulation code <i>runko</i>.' },
+      brief: 'non-military (civilian) service in [Joonas Nättilä’s plasma group](https://natj.github.io/group/) at the [University of Helsinki](https://www.helsinki.fi/en/about-us/people/people-finder/vladislav-loktev-9496333): ILLUMINATOR and the code <i>runko</i>.',
+      text: 'Non-military (civilian) service in Joonas Nättilä’s [Computational Plasma Astrophysics group](https://natj.github.io/group/): the ILLUMINATOR project, developing the simulation code <i>runko</i>.' },
     { when: '2023', short: '2023', place: 'Flatiron Institute, New York', city: 'New York City, US',
       brief: 'predoctoral fellow at the [CCA, Flatiron Institute](https://www.simonsfoundation.org/flatiron/center-for-computational-astrophysics/stars-and-plasma-astrophysics/): relativistic plasma and turbulence.',
       text: 'Predoctoral fellow at the [Center for Computational Astrophysics](https://www.simonsfoundation.org/flatiron/center-for-computational-astrophysics/stars-and-plasma-astrophysics/) with [Joonas Nättilä](https://natj.github.io/) and [Vladimir Zhdankin](https://zhdankin.physics.wisc.edu/): relativistic plasma physics and turbulence.' },
     { when: '2018–2025', short: '2018 – 25', place: 'University of Turku', city: 'Turku, Finland',
       brief: 'PhD in the [High Energy Astrophysics group](https://sites.utu.fi/hea/), University of Turku, with Alexandra Veledina and Juri Poutanen: X-ray polarimetry and IXPE.',
-      text: 'PhD in the [High Energy Astrophysics group](https://sites.utu.fi/hea/), supervised by [Alexandra Veledina](https://www.utu.fi/en/people/alexandra-veledina) and [Juri Poutanen](https://users.utu.fi/jurpou/): X-ray polarimetry and observations with NASA\'s [IXPE](https://ixpe.msfc.nasa.gov/).' },
+      text: 'PhD in the [High Energy Astrophysics group](https://sites.utu.fi/hea/), supervised by [Alexandra Veledina](https://www.utu.fi/en/people/alexandra-veledina) and [Juri Poutanen](https://users.utu.fi/jurpou/): X-ray polarimetry and observations with NASA’s [IXPE](https://ixpe.msfc.nasa.gov/).' },
     { when: '2013–2018', short: '2013 – 18', place: 'Saint Petersburg University', city: 'Saint Petersburg, Russia',
-      brief: 'master\'s in astronomy, Saint Petersburg University.',
-      text: 'Master\'s in astronomy.' }
+      brief: 'master’s in astronomy, Saint Petersburg University.',
+      text: 'Master’s in astronomy.' }
   ],
 
   /* ---------- Research → the path: a view of each city on the way, engraved in the About page's two inks (peach & ink-blue).
@@ -207,7 +207,7 @@ window.SITE = {
   fortunes: [
     ['Hiljaa hyvä tulee.', 'Good things come slowly. (So do pikeperch.)'],
     ['Ei savua ilman tulta.', 'No smoke without fire. Check the chimney.'],
-    ['Oma koti kullan kallis.', 'One\'s own home is dear as gold.'],
+    ['Oma koti kullan kallis.', 'One’s own home is dear as gold.'],
     ['', 'A polarization angle is an axis, not an arrow: it lives between 0° and 180°.'],
     ['', 'Sauna wisdom: after the löyly, the avanto. After the avanto, the löyly.'],
     ['', 'Hedgehogs, as everyone knows, carry apples home on their backs.'],
@@ -222,9 +222,9 @@ window.SITE = {
     ['', 'Correlation does not imply causation. People do. Therefore, people are not correlation.'],
     ['', 'The Moon landing was staged on Mars.'],
     ['', 'This statement is false.'],
-    ['', 'It\'s okay to not know yet'],
+    ['', 'It’s okay to not know yet.'],
     ['', 'Every expert was once a beginner.'],
-    ['', 'Anything that can be written in JavaScript, will eventually be written in JavaScript'],
+    ['', 'Anything that can be written in JavaScript will eventually be written in JavaScript.'],
   ]
 };
 

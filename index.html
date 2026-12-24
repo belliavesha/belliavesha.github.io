@@ -19,9 +19,9 @@
 <link rel="icon" href="assets/images/favicon/hedgehog.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" href="assets/images/favicon/hedgehog-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/images/favicon/hedgehog-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=DM+Mono:wght@400;500&display=swap">
+<meta name="theme-color" content="#152234">
+<link rel="preload" href="assets/fonts/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dm-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 /* The lake is laid out as if the browser were zoomed to 70% and then scaled to fit — the proportions of the painting
    (a wide lake, a big cabin, modest type) at the normal 100%. Phones keep 100%: there the text has to stay readable. */
@@ -97,14 +97,14 @@ button{font:inherit;color:inherit}
 .paper[hidden]{display:none}
 .win-sk{position:absolute;z-index:3;left:0;top:0;pointer-events:none;overflow:visible;opacity:var(--st2)}
 
-.hero-text{position:absolute;z-index:3;left:max(24px,5.5vw);left:max(24px,5.5cqw);top:clamp(64px,12vh,128px);top:clamp(64px,12cqh,128px);width:min(600px,calc(100% - 48px));color:var(--sky-ink)}
+.hero-text{position:absolute;z-index:3;left:max(24px,5.5vw);left:max(24px,5.5cqw);top:clamp(64px,12vh,128px);top:clamp(64px,12cqh,128px);width:min(calc(490px / var(--z,1)),calc(100% - 48px));color:var(--sky-ink)}
 .hero.ready .hero-text{transition:color 1.5s ease}
 /* a soft halo in the scrim's colour round each letter: the text may cross the birch trunk, which is brighter than the scrim can cover */
 .hero h1,.lead{text-shadow:0 0 2px var(--scrim-c),0 0 6px var(--scrim-c),0 0 12px var(--scrim-c)}
-.scrim{position:absolute;inset:-34px -40px;border-radius:60px;background:var(--scrim-c);opacity:var(--scrim-a);filter:blur(26px);z-index:-1;pointer-events:none}
+.scrim{position:absolute;inset:-74px -110px;border-radius:120px;background:var(--scrim-c);opacity:var(--scrim-a);filter:blur(56px);z-index:-1;pointer-events:none}
 .hero.ready .scrim{transition:opacity 1.5s ease,background-color 1.5s ease}
 .hero h1{margin:0;font-weight:360;font-size:clamp(34.5px,5.25vw,75px);font-size:clamp(34.5px,5.25cqw,75px);line-height:.98;letter-spacing:-.018em;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144}
-.lead{margin:.6em 0 0;font-size:clamp(16.6px,1.43vw,20.4px);font-size:clamp(16.6px,1.43cqw,20.4px);line-height:1.5;max-width:30em;font-variation-settings:"SOFT" 80,"WONK" 0}
+.lead{margin:.6em 0 0;font-size:calc(clamp(15px,.45vw + 8.3px,17.5px) / var(--z,1));line-height:1.5;text-wrap:pretty;font-variation-settings:"SOFT" 80,"WONK" 0}
 /* what can be clicked in the text: one look for every link, the “chill” one included (it is a link too, so it is not a button, which a browser draws differently). Upright (the italic is not for links), a little heavier,
    a solid underline and a faint marker-pen tint, all drawn from the text's own colour, so it works by day, by night and under any scrim.
    An arrow marks the links that leave the site. */
@@ -112,10 +112,12 @@ button{font:inherit;color:inherit}
   text-decoration-color:currentColor;text-decoration-color:color-mix(in srgb,currentColor 58%,transparent);
   background:color-mix(in srgb,currentColor 7%,transparent);border-radius:3px;padding:0 .15em;margin:0 -.15em;
   -webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-color .15s ease,text-decoration-color .15s ease}
+.lead a.nb{white-space:nowrap}
 .lead a:hover{text-decoration-color:currentColor;background:color-mix(in srgb,currentColor 17%,transparent)}
 .lead a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .lead a[target=_blank]::after{content:"\2060\2197";display:inline-block;font-size:.8em;font-weight:400;margin-left:.2em;vertical-align:.12em;opacity:.8;text-decoration:none}
-.lead .or{white-space:nowrap}
+/* three thoughts, three lines of their own: who · by the way · or just stay */
+.lead .psst,.lead .or{display:block;margin-top:.4em}
 @container (max-width:699px){.hero-text{top:clamp(40px,6.5cqh,72px)}.hero h1{font-size:33px}.lead{font-size:15.7px;line-height:1.48}}
 
 /* the cabin window, with Vlad in it */
@@ -175,10 +177,10 @@ html.rv-reduced .chant{animation:none;opacity:.9}
 .hog{position:absolute;left:0;top:0;z-index:4;width:var(--hs,64px);height:var(--hs,64px);cursor:grab;touch-action:none;will-change:transform;-webkit-tap-highlight-color:transparent}
 .hog:active{cursor:grabbing}
 .hog[hidden]{display:none}
-.hog .spr{position:absolute;inset:0;background:url(assets/images/hog_sprites.png) no-repeat;background-size:800% 800%;background-position:var(--bp,0 0);transform-origin:50% 87.5%}
+.hog .spr{position:absolute;inset:0;background:url(assets/images/hog_sprites.webp) no-repeat;background-size:800% 800%;background-position:var(--bp,0 0);transform-origin:50% 87.5%}
 /* after dusk he fades into his lightness-inverted self (negative + 180° hue): still brown and orange, but black eyes turn white.
    --inv (0 by day → 1 at night) is set from the sun's altitude in tick(); see SCENE.twilight */
-.hog .spr::before{content:"";position:absolute;inset:0;background:url(assets/images/hog_sprites.png) no-repeat;background-size:800% 800%;background-position:var(--bp,0 0);
+.hog .spr::before{content:"";position:absolute;inset:0;background:url(assets/images/hog_sprites.webp) no-repeat;background-size:800% 800%;background-position:var(--bp,0 0);
   filter:invert(1) hue-rotate(180deg) drop-shadow(0 0 1.5px rgba(255,236,200,.28));opacity:var(--inv,0)}
 .hog .carry{position:absolute;width:30%;left:33%;top:12%;display:none}
 .hog.carrying .carry{display:block}
@@ -215,9 +217,11 @@ html.rv-reduced .win img{transition:none}
   <canvas id="sky" aria-hidden="true"></canvas>
   <div class="hero-text" id="heroText" tabindex="-1">
     <div class="scrim" aria-hidden="true"></div>
-    <h1>Hi, I'm Vlad!</h1>
+    <h1>Hi, I’m Vlad!</h1>
     <p class="lead">
-      Don't be afraid of the hedgehog, but try not to scare him either. I'm an <a href="research.html">astrophysicist</a>, currently living in Prague - <a href="about.html">more about me</a>. <span class="psst" id="psst"><span class="psst-k">By the way…</span> <span id="psstText"></span></span> <span class="or">…or just <a href="#" class="chill" id="chill" role="button">chill here skipping stones</a>.</span>
+      Don’t be afraid of the hedgehog, but try not to scare him either. I’m an <a href="research.html">astrophysicist</a>, currently living in Prague&nbsp;– <a class="nb" href="about.html">more about me</a>.
+      <span class="psst" id="psst">By the way… <span id="psstText"></span></span>
+      <span class="or">…or just <a href="#" class="chill" id="chill" role="button">chill here skipping stones</a>.</span>
     </p>
   </div>
   <svg class="fg" id="fg" aria-hidden="true"></svg>
@@ -250,7 +254,7 @@ html.rv-reduced .win img{transition:none}
       <path d="M2.8 34.6 30 9.8 57.2 34.6" fill="none" stroke="var(--mb-white)" stroke-width="4.6" stroke-linejoin="miter"/><path d="M5.2 37.4 30 14.6 54.8 37.4" fill="none" stroke="rgba(0,0,0,.12)" stroke-width=".8"/>
       <path d="M.5 31.6 30 4.5 59.5 31.6 57.2 34 30 9.6 2.8 34Z" fill="var(--mb-roof)"/>
       <path d="M1.6 31.3 30 5.4" stroke="#fff" stroke-opacity=".12" stroke-width=".8"/>
-      <path class="snowcap" d="M.3 31 30 3.6 59.7 31c-2.4-.6-4.3.3-6.4-.9-2.6-1.5-4.2.6-6.8-1.3S42.8 26.5 40 25s-4.3.4-6.3-1.1-3.4-.8-5.6-.2-3.8-1.3-6 .3-3.6.9-5.9 2.4-4 .5-6.2 2.2-4.9 1.1-7.3 3.4z" fill="#FBFAF6"/>
+      <path class="snowcap" d="M.3 31.4 30 3.4 59.7 31.4Q57 32.8 54.6 30.4 52 30.6 50 27 46.6 27.2 44.6 22.8 41 22.6 39.2 18.6 35.6 18.2 33.6 15 30 12.6 26.6 15.2 24.4 18.8 20.6 18.6 19 23 15.4 22.8 13.2 27.4 10 26.8 8 30.8 5.2 30.4 3 32.6.3 31.4Z" fill="#FBFAF6"/>
     </svg>
   </a>
   <a class="door-h" id="doorHandle" href="merits.html" aria-label="The cabin door handle: step inside (merits)">
@@ -287,7 +291,7 @@ html.rv-reduced .win img{transition:none}
 'use strict';
 const BOOT0 = performance.now();
 /* the psst sentence in the hero text: one of SITE.psst, picked fresh on each visit (filled before the first layout) */
-{ const P = SITE.psst; document.getElementById('psstText').innerHTML = SITE.md(P[Math.floor(Math.random() * P.length)].text); }
+{ const P = SITE.psst; document.getElementById('psstText').innerHTML = SITE.md(P[Math.floor(Math.random() * P.length)].text); RV.keep(document.getElementById('psst')); }
 const $ = (s, r = document) => r.querySelector(s);
 const A = RV.astro, { RAD, toDays, altAz, LAT, LON } = A;
 const reduced = () => RV.reduced();
@@ -334,7 +338,7 @@ function computeState() {
   S.leaves = md >= 1105 || md < 501 ? 'bare' : md < 521 ? 'mouse' : md < 901 ? 'green' : md < 926 ? 'turning' : md < 1021 ? 'gold' : 'falling';
   S.flowers = md >= 415 && md <= 610; S.blueberries = md >= 705 && md <= 831; S.lingon = md >= 820 && md <= 1015;
   S.fallen = md >= 920 && md <= 1130; S.hibernate = md >= 1101 || md <= 415;
-  { const lq = /[?&]lights=(on|off)\b/.exec(location.search); S.xmas = lq ? lq[1] === 'on' : md >= 1215 || md <= 107; }   // Christmas lights on the birch: 20 Dec – 7 Jan (?lights=on|off to try them out of season)
+  { const lq = /[?&]lights=(on|off)\b/.exec(location.search); S.xmas = lq ? lq[1] === 'on' : md >= 1215 || md <= 107; }   // Christmas lights on the birch: 15 Dec – 7 Jan (?lights=on|off to try them out of season)
   S.fallenCol = ['#D9A33A', '#BF7430'];
   if (RMS.leaves) { if (!S.fallen && (S.leaves === 'green' || S.leaves === 'mouse')) S.fallenCol = ['#7C8C4E', '#8A9A55']; S.leaves = 'bare'; S.fallen = true; }   // rm leaves: all of them on the ground
   if (RMS.snow || dry()) S.snowGround = false;                             // rm snow · rm water (snow is water too)
@@ -377,7 +381,8 @@ function rainbowNow() {
   const k = smooth(0, 0.35, w.sinceEnd) * smooth(10, 6, w.sinceEnd) * smooth(-0.8, 2.5, h) * (1 - 0.7 * smooth(0.5, 0.95, S.cloud));
   return k > 0.01 ? { k, sides, anti, delta } : null;
 }
-function applyTheme() { document.documentElement.dataset.light = S.night ? 'night' : 'day'; }
+const themeColor = $('meta[name=theme-color]');
+function applyTheme() { document.documentElement.dataset.light = S.night ? 'night' : 'day'; const c = rgba(S.top); if (themeColor.content !== c) themeColor.content = c; }   // (and the browser's own bar takes the colour of the sky)
 
 /* ---------- the knobs: every size and position of the lake scene lives here ----------
    A pair [a, b] means [desktop, mobile] (mobile = hero narrower than 700 px). H and W are the hero's height and width. */
@@ -983,9 +988,9 @@ function buildFG0() {
   const night = document.documentElement.dataset.light === 'night', f = n => n.toFixed(1);
   skSeed('fg' + S.md); TEXK = night ? 0.5 : 1;          // the pencil's dice for this foreground
   // the ground, from the water line down; its colour (--ground) follows the sun, see applyGround()
-  let d = `M0 ${H + 2}`;
-  for (let x = 0; x <= W + 6; x += 6) d += ` L${x} ${ground(x).toFixed(1)}`;
-  d += ` L${W} ${H + 2}Z`;
+  let d = `M-6 ${H + 2}`;                                // (it runs a little past the screen on both sides: no bare sliver at the edge)
+  for (let x = -6; x <= W + 12; x += 6) d += ` L${x} ${ground(x).toFixed(1)}`;
+  d += ` L${W + 12} ${H + 2}Z`;
   // the birch: the trunk rises from behind the house (bare down there anyway); the crown spreads above the roof
   const bs = SCENE.birch, gy = CAB.wb, tw = pk(bs.width), lean = pk(bs.lean);
   const crownBase = Math.min(gy, roofY(BX) + 40);
@@ -1409,7 +1414,13 @@ function renderStatic() {
   }
   if (S.moon.alt > -0.5) {
     const mx = X(S.moon.az), my = Y(S.moon.alt), r = mobile ? 8 : 10, f = S.phase.frac;
-    const mA = (smooth(1, -8, S.sun.alt) * 0.75 + 0.25) * (1 - 0.8 * S.cloud) * S.moonK;
+    const veil = smooth(0.2, 0.6, S.cloud);              // behind clouds the disc melts into a soft patch of light
+    const mA = (smooth(1, -8, S.sun.alt) * 0.75 + 0.25) * (1 - 0.8 * S.cloud) * (1 - veil) * S.moonK;
+    if (veil > 0) {
+      const pa = veil * f * S.moonK * smooth(1, -8, S.sun.alt), g = c.createRadialGradient(mx, my, 0, mx, my, r * 6);
+      for (const [q, a] of [[0, 0.62], [0.12, 0.44], [0.3, 0.17], [0.6, 0.05], [1, 0]]) g.addColorStop(q, `rgba(240,236,220,${(a * pa).toFixed(3)})`);
+      c.fillStyle = g; c.fillRect(mx - r * 6, my - r * 6, r * 12, r * 12);
+    }
     const halo = c.createRadialGradient(mx, my, r, mx, my, r * 7);
     halo.addColorStop(0, `rgba(240,236,220,${0.18 * mA * f})`); halo.addColorStop(1, 'rgba(240,236,220,0)');
     c.fillStyle = halo; c.fillRect(mx - r * 7, my - r * 7, r * 14, r * 14);
@@ -1623,8 +1634,8 @@ function drawFrame(t) {
     const wob = reduced() ? 0 : 1 + S.precip * 1.5;
     for (let y = HY; y < LV; y += 2) {
       const dy = y - HY, sy = HY - dy * 1.05; if (sy < 0) break;
-      const off = wob * Math.sin(y * 0.19 + t * 1.6) * (0.4 + dy / lakeH * 3.2);
-      c.drawImage(top, 0, Math.max(0, sy * DPR - 2 * DPR), top.width, 2 * DPR, off, y, W, 2.2);
+      const amp = wob * (0.4 + dy / lakeH * 3.2), off = amp * Math.sin(y * 0.19 + t * 1.6);   // (a row is drawn a ripple wider than the lake on both sides, so its edge never shows)
+      c.drawImage(top, 0, Math.max(0, sy * DPR - 2 * DPR), top.width, 2 * DPR, off - amp, y, W + 2 * amp, 2.2);
     }
     if (PF.on) {                                         // the filter, as smooth vertical washes: the brown water shows through where the glare is cut, the glare brightens where it's let through
       const body = waterBody(lakeBase), lit = mix(S.hor, [255, 255, 255], 0.35), cut = c.createLinearGradient(0, HY, 0, LB), add = c.createLinearGradient(0, HY, 0, LB);
@@ -2074,10 +2085,13 @@ function checkContrast() {
   if (!samples.length) return;
   samples.sort((a, b) => a - b);
   const lo = samples[Math.floor(samples.length * 0.03)], hi = samples[Math.floor(samples.length * 0.97)];
-  const cInk = contrast(lum(INK), lo), cCream = contrast(lum(CREAM), hi), useInk = cInk >= cCream;
-  const text = useInk ? INK : CREAM, worst = useInk ? cInk : cCream, scr = useInk ? hex('#EEF2F4') : hex('#0D1626');
-  let a = 0;
-  if (worst < 5.2) { const Lt = lum(text), Ls = lum(scr), Lw = useInk ? lo : hi; const target = useInk ? 5.4 * (Lt + 0.05) - 0.05 : (Lt + 0.05) / 5.4 - 0.05; a = clamp((target - Lw) / (Ls - Lw) / 0.72, 0, 0.95); }
+  // ink or cream: whichever reads on this sky as it is; if neither does (a few minutes around sunrise and sunset), the one that needs the fainter haze behind it
+  const NEED = 4.6, option = (ink) => {
+    const text = ink ? INK : CREAM, scr = hex(ink ? '#EEF2F4' : '#0D1626'), Lt = lum(text), Lw = ink ? lo : hi, worst = contrast(Lt, Lw);
+    const target = ink ? (NEED + 0.2) * (Lt + 0.05) - 0.05 : (Lt + 0.05) / (NEED + 0.2) - 0.05;
+    return { ink, text, scr, worst, a: worst >= NEED ? 0 : clamp((target - Lw) / (lum(scr) - Lw) / 0.8, 0, 0.95) };
+  };
+  const A = option(true), B = option(false), { ink: useInk, text, scr, worst, a } = A.a !== B.a ? (A.a < B.a ? A : B) : A.worst >= B.worst ? A : B;
   const hs = hero.style;
   hs.setProperty('--sky-ink', rgba(text)); hs.setProperty('--scrim-c', rgba(scr)); hs.setProperty('--scrim-a', a.toFixed(3));
   requestAnimationFrame(() => hero.classList.add('ready'));
@@ -2194,7 +2208,7 @@ function wxChip() {
 RV.hooks.wxChip = () => { if (S.w) wxChip(); };
 
 /* ---------- the hedgehog ----------
-   Drawn on an 8×8 sheet of 128-px cells (assets/images/hog_sprites.png), cell (row, col); his feet stand on a
+   Drawn on an 8×8 sheet of 128-px cells (assets/images/hog_sprites.webp, made losslessly from the .png), cell (row, col); his feet stand on a
    line 16 px above each cell's bottom. Every drawing faces left except the ball (2,2) and his back (5,0), so
    facing right is the same cell mirrored. A tiny sequencer plays lists of cells; a small brain picks the next
    thing to do whenever he's free; his senses (the cursor, the clock) interrupt it. Distances are counted in

@@ -16,6 +16,8 @@ html.rv-reduced{scroll-behavior:auto}
 body{margin:0;color:var(--ink);background:var(--paper) var(--laid);font-family:var(--serif);font-weight:500;font-size:18px;line-height:1.5;
   font-variant-numeric:oldstyle-nums proportional-nums;font-kerning:normal;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;overflow-x:hidden;
   padding-bottom:var(--rv-reserve)}
+p,li,td span,figcaption,.t,.tt,.oc{text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
 @media (max-width:576px){body{font-size:16.7px;line-height:1.48}}
 .sc{font-family:var(--sc);font-weight:600;letter-spacing:.04em}
 a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:rgba(30,26,21,.34);text-decoration-color:color-mix(in srgb,var(--ink) 34%,transparent);text-underline-offset:.16em}

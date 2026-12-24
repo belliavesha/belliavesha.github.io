@@ -19,11 +19,16 @@
 <link rel="icon" href="assets/images/favicon/hedgehog.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" href="assets/images/favicon/hedgehog-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/images/favicon/hedgehog-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Cormorant+SC:wght@500;600;700&family=DM+Mono:wght@400;500&display=swap">
+<meta name="theme-color" content="#F1E9D6">
+<link rel="preload" href="assets/fonts/cormorant-garamond-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/cormorant-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/cormorant-sc-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="book.css">
+<script>
+/* the lists are written by the script at the end of the page: until then what lies below them stays unseen, so nothing jumps (3 s at most, whatever happens) */
+document.documentElement.classList.add('filling'); setTimeout(() => document.documentElement.classList.remove('filling'), 3000);
+</script>
 <style>
 /* ===== running head: sticky, thin; chapter links + the polarizing filter ===== */
 .an-mini{flex:none;display:flex;align-items:center;gap:7.2px}
@@ -39,6 +44,7 @@
 @media (max-width:468px){.an-btn.turn{padding:3.6px 6.3px}.an-btn.turn .tx{display:none}.an-btn.turn .ic{display:inline-block}}
 
 /* ===== page ===== */
+.filling section.ch,.filling .colo{visibility:hidden}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,486px);gap:43.2px;align-items:start}
 @media (max-width:936px){.two{grid-template-columns:1fr;gap:25.2px}}
 .prose p{margin:0 0 .8em;max-width:36em}
@@ -59,9 +65,11 @@
 .papers .t a{text-decoration-color:rgba(30,26,21,.22)}
 .papers .au{margin:.2em 0 0;font-size:15.8px;color:var(--ink-2)}
 .papers .au b{color:var(--ink);font-weight:700}
-.papers .j{font-style:italic}
+.papers .j{font-style:italic;white-space:nowrap}
 .mat{margin-top:.3em;display:flex;gap:5.4px 12.6px;flex-wrap:wrap;align-items:baseline}
 .mat a{font-family:var(--sc);letter-spacing:.08em;font-size:13.1px;text-decoration:none;border-bottom:1px solid rgba(30,26,21,.34)}
+.mat a{position:relative}
+.mat a::after{content:"";position:absolute;inset:-9px -6px}        /* small type, but a finger-sized target */
 .mat a:hover{border-color:var(--rubric)}
 .mat .xref{font-family:var(--serif);font-style:italic;letter-spacing:0;font-size:14.4px;color:var(--ink-2);border:0;text-decoration:underline;text-decoration-color:rgba(30,26,21,.25)}
 .after{margin:.9em 0 0;font-size:15.8px;color:var(--ink-2)}
@@ -89,7 +97,7 @@
 @media (max-width:504px){.path td.y{width:auto;display:block;padding-bottom:0;border:0}.path td{display:block}.path tr{display:block;border-top:1px solid var(--faint);padding:5.4px 0}.path td.w{border:0;padding-top:0}.path tr.now{border-top:1.5px solid var(--rubric)}.path tr.now td{border:0}}
 
 /* ===== plates ===== */
-.plate{position:relative;margin:0;background:var(--plate) var(--laid);padding:16.2px 16.2px 12.6px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 14.4px 30.6px -23.4px rgba(40,28,10,.6);scroll-margin-top:calc(var(--rh) + 16.2px)}
+.plate{position:relative;margin:0;background:var(--plate) var(--laid);padding:16.2px 16.2px 21.6px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 14.4px 30.6px -23.4px rgba(40,28,10,.6);scroll-margin-top:calc(var(--rh) + 16.2px)}
 .plate::before{content:"";position:absolute;inset:7.2px;border:1px solid var(--hair);outline:.5px solid var(--hair);outline-offset:-3.6px;pointer-events:none}
 .plate-h{display:flex;justify-content:space-between;align-items:baseline;gap:10.8px;margin:3.6px 5.4px 9px;position:relative}
 .plate-h .pl{font-family:var(--sc);font-weight:700;letter-spacing:.2em;font-size:13.5px;white-space:nowrap}
@@ -101,6 +109,7 @@
 .figcap{margin:7.2px 5.4px 0;font-size:14.8px;line-height:1.4;color:var(--ink-2);position:relative}
 .figcap .sc{color:var(--ink);font-size:12.6px;letter-spacing:.1em}
 .figcap + .figcap{margin-top:5.4px}
+.figcap sub{line-height:0;font-size:.72em}
 .f-bin{aspect-ratio:1.42}
 .f-disc{aspect-ratio:1.5}
 .f-psr{aspect-ratio:1.08}
@@ -123,7 +132,8 @@
 .ctl input[type=range]:focus-visible{outline:none}
 @supports (-moz-appearance:none){.ctl input[type=range]:focus-visible{outline:1.5px dashed var(--rubric);outline-offset:3px}}   /* Firefox: no track tint, so an outline */
 .ctl input[type=range]:focus-visible::-webkit-slider-runnable-track{background:var(--rubric)}
-.play{justify-self:start;border:1px solid var(--hair);background:none;border-radius:899.1px;padding:2px 10.8px 2.7px;cursor:pointer;font-style:italic;font-size:14.4px}
+@media (pointer:coarse){.ctl input[type=range]{height:34px}.ctl input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-9.5px}.ctl input[type=range]::-moz-range-thumb{width:17px;height:17px}.play{padding:6px 16px 7px}}   /* fingers */
+.play{justify-self:start;margin:5.4px 0 3.6px;border:1px solid var(--hair);background:none;border-radius:899.1px;padding:2px 10.8px 2.7px;cursor:pointer;font-style:italic;font-size:14.4px}
 .play:hover{border-color:var(--rubric);color:var(--rubric)}
 
 /* ===== Plate IV: the views along the path — photographs re-engraved in the About page's two inks, peach and ink-blue ===== */
@@ -157,7 +167,7 @@
 </head>
 <body data-page="research">
 <a class="rv-skip" href="#interests">Skip to content</a>
-<div class="rh">
+<header class="rh">
   <div class="rh-bar">
     <a class="rh-t" href="#top">Loktev · Research</a>
     <nav class="rh-nav" id="rhNav" aria-label="Sections of this page">
@@ -173,7 +183,7 @@
       <button class="an-btn turn" type="button" id="anTurn" aria-pressed="false" aria-label="Let the filter turn slowly"><span class="tx">auto</span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.6-3.7M13 2.5v3h-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
   </div>
-</div>
+</header>
 
 <main class="wrap" id="top">
   <header class="tp">
@@ -181,7 +191,7 @@
       <p class="tp-k">Dr. Vladislav Loktev, astrophysicist</p>
       <h1>Research <i>&amp; career</i></h1>
       <p class="tp-sub">
-        The longer and less interactive version is in the <a href="assets/pdfs/CV_Loktev.pdf">CV</a>;
+        The longer and less interactive version is in the <a href="assets/pdfs/CV_Loktev.pdf" target="_blank" rel="noopener">CV</a>;
         the short version, and how to reach me, is on the <a href="about.html">about page</a>.
       </p>
     </div>
@@ -220,19 +230,19 @@
     <div class="ch-h"><span class="num">II.</span><h2 id="h-pap">Selected papers</h2></div>
     <div class="two">
       <div>
-        <noscript><p>The plates on this page are drawn with JavaScript. The papers and talks are listed in the <a href="assets/pdfs/CV_Loktev.pdf">CV</a> and on <a href="https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0001-6894-871X&amp;sort=date%20desc%2C%20bibcode%20desc&amp;p_=0">ADS</a>.</p></noscript>
+        <noscript><p>The plates on this page are drawn with JavaScript. The papers and talks are listed in the <a href="assets/pdfs/CV_Loktev.pdf" target="_blank" rel="noopener">CV</a> and on <a href="https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0001-6894-871X&amp;sort=date%20desc%2C%20bibcode%20desc&amp;p_=0" target="_blank" rel="noopener">ADS</a>.</p></noscript>
         <ol class="papers" id="paperList"></ol>
-        <p class="after">Everything else, in order: <a href="https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0001-6894-871X&amp;sort=date%20desc%2C%20bibcode%20desc&amp;p_=0">all publications on ADS</a> · ORCID <a href="https://orcid.org/0000-0001-6894-871X">0000-0001-6894-871X</a> · <a href="assets/pdfs/CV_Loktev.pdf">CV</a></p>
+        <p class="after">Everything else, in order: <a href="https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0001-6894-871X&amp;sort=date%20desc%2C%20bibcode%20desc&amp;p_=0" target="_blank" rel="noopener">all publications on ADS</a>&nbsp;· ORCID <a href="https://orcid.org/0000-0001-6894-871X" target="_blank" rel="noopener">0000-0001-6894-871X</a>&nbsp;· <a href="assets/pdfs/CV_Loktev.pdf" target="_blank" rel="noopener">CV</a></p>
       </div>
       <figure class="plate" id="plate2" aria-labelledby="plate2-h" aria-describedby="cap2">
-        <div class="plate-h" id="plate2-h"><span class="pl">Plate II.</span><span class="ti">A black hole's disc, traced analytically</span></div>
+        <div class="plate-h" id="plate2-h"><span class="pl">Plate II.</span><span class="ti">A black hole’s disc, traced analytically</span></div>
         <div class="fig f-disc" id="figDisc"><canvas role="img" aria-label="Engraved image of a thin accretion disc around a spinning black hole; the far side of the disc is lifted over the black shadow by the bending of light, the approaching side is brighter; short red strokes mark the plane of polarization."></canvas></div>
         <div class="ctl" id="discCtl">
           <label><span class="k">spin <i>a</i></span><input type="range" id="discA" min="0" max="79" value="50" aria-label="Black hole spin, from 0 to 0.79"><span class="v" id="discAV"></span></label>
           <label><span class="k">incl. <i>i</i></span><input type="range" id="discI" min="8" max="84" value="70" aria-label="Inclination of the disc"><span class="v" id="discIV"></span></label>
           <span class="note" id="discVal" aria-live="polite"></span>
         </div>
-        <p class="figcap" id="cap2"><span class="sc">Fig. 2.</span> <i>The inner disc around a Kerr black hole</i>, by analytical ray-tracing as in the Schwarzschild paper and <span class="sc" style="font-size:.9em">artpol</span>: light bending (Beloborodov's approximation) lifts the far side over the shadow; the spin moves the disc's inner edge (the ISCO) inwards and drags the orbits, so the approaching side brightens. Red strokes: the plane of polarization of an electron-scattering atmosphere, their length the degree, parallel-transported to us. Through the filter the brightness is modulated by 1 + <i>p</i> cos 2(χ − θ), exaggerated ×4.</p>
+        <p class="figcap" id="cap2"><span class="sc">Fig. 2.</span> <i>The inner disc around a Kerr black hole</i>, by analytical ray-tracing as in the Schwarzschild paper and <span class="sc" style="font-size:.9em">artpol</span>: light bending (Beloborodov’s approximation) lifts the far side over the shadow; the spin moves the disc’s inner edge (the ISCO) inwards and drags the orbits, so the approaching side brightens. Red strokes: the plane of polarization of an electron-scattering atmosphere, their length the degree, parallel-transported to us. Through the filter the brightness is modulated by 1 + <i>p</i> cos 2(χ − θ), exaggerated ×4.</p>
       </figure>
     </div>
   </section>
@@ -244,15 +254,15 @@
       <figure class="plate" id="plate3" aria-labelledby="plate3-h" aria-describedby="cap3">
         <div class="plate-h" id="plate3-h"><span class="pl">Plate III.</span><span class="ti">An accreting pulsar, and the rotating vector</span></div>
         <div class="fig f-psr" id="figPsr"><canvas role="img" aria-label="An accreting pulsar seen from Earth: a neutron star, its spin axis, dipole field lines that rotate with the star, and a dashed circle marking the polarization-limiting radius with small ticks showing the field direction there; red strokes show the resulting polarization."></canvas></div>
-        <p class="figcap"><span class="sc">Fig. 3.</span> <i>The pulsar as seen from Earth.</i> Grey ticks: the magnetic field on the sphere of the polarization-limiting radius <i>r</i><sub>pl</sub> (dashed; really tens of stellar radii). On the way out a photon's polarization follows the field (the magnetized vacuum is birefringent) and freezes at <i>r</i><sub>pl</sub>, where every ray sees the same dipole: so the red strokes (the X-mode, ⟂ field) all agree. <i>ψ</i>: the angle between the magnetic axis and the line of sight.</p>
+        <p class="figcap"><span class="sc">Fig. 3.</span> <i>The pulsar as seen from Earth.</i> Grey ticks: the magnetic field on the sphere of the polarization-limiting radius <i>r</i><sub>pl</sub> (dashed; really tens of stellar radii). On the way out a photon’s polarization follows the field (the magnetized vacuum is birefringent) and freezes at <i>r</i><sub>pl</sub>, where every ray sees the same dipole: so the red strokes (the X-mode, ⟂ field) all agree. <i>ψ</i>: the angle between the magnetic axis and the line of sight.</p>
         <div class="ctl">
           <label><span class="k">incl. <i>i</i></span><input type="range" id="inI" min="5" max="90" value="40" aria-label="Inclination of the spin axis to the line of sight"><span class="v" id="vI">40°</span></label>
           <label><span class="k">obliquity <i>θ</i></span><input type="range" id="inT" min="5" max="85" value="30" aria-label="Angle between spin and magnetic axes"><span class="v" id="vT">30°</span></label>
           <span><button type="button" class="play" id="play">pause</button></span>
         </div>
         <div class="fig f-rvm" id="figRvm"><canvas role="img" aria-label="Graph of polarization angle against rotational phase: the S-shaped swing of the rotating-vector model, with a marker at the current phase."></canvas></div>
-        <p class="figcap" id="cap3"><span class="sc">Fig. 4.</span> <i>Polarization angle against phase</i>: the rotating-vector model, tan χ = sin θ sin φ / (sin <i>i</i> cos θ − cos <i>i</i> sin θ cos φ), plus 90° for the X-mode; fitting it to IXPE data is how <a href="assets/pdfs/2025_AA_Loktev_4U1538.pdf">the 4U 1538-52 paper</a> weighs the geometry. Drag across the graph to turn the star by hand.</p>
-        <p class="figcap"><i>To include the effects of non-adiabatic regions and accretion-flow birefringence, see <a href="https://arxiv.org/abs/2608.27699">Mushtukov et al. (2026)</a>.</i></p>
+        <p class="figcap" id="cap3"><span class="sc">Fig. 4.</span> <i>Polarization angle against phase</i>: the rotating-vector model, tan&nbsp;χ = sin&nbsp;θ&nbsp;sin&nbsp;φ&nbsp;/ (sin&nbsp;<i>i</i>&nbsp;cos&nbsp;θ&nbsp;− cos&nbsp;<i>i</i>&nbsp;sin&nbsp;θ&nbsp;cos&nbsp;φ), plus 90° for the X-mode; fitting it to IXPE data is how <a href="assets/pdfs/2025_AA_Loktev_4U1538.pdf" target="_blank" rel="noopener">the 4U&nbsp;1538-52 paper</a> weighs the geometry. Drag across the graph to turn the star by hand.</p>
+        <p class="figcap"><i>To include the effects of non-adiabatic regions and accretion-flow birefringence, see <a href="https://arxiv.org/abs/2608.27699" target="_blank" rel="noopener">Mushtukov et al. (2026)</a>.</i></p>
       </figure>
     </div>
   </section>
@@ -265,18 +275,18 @@
         <figure class="plate views" id="plate4" aria-labelledby="plate4-h" aria-describedby="cap5">
           <div class="plate-h" id="plate4-h"><span class="pl">Plate IV.</span><span class="ti">Iconic silhouettes</span></div>
           <div class="vgrid" id="views"></div>
-          <p class="figcap" id="cap5"><span class="sc">Fig. 5.</span> Maybe the <i>real</i> landmarks are the friends we've made along the way.</p>
+          <p class="figcap" id="cap5"><span class="sc">Fig. 5.</span> Maybe the <i>real</i> landmarks are the friends we’ve made along the way.</p>
         </figure>
       </div>
     </div>
   </section>
-  <footer class="colo"><span class="orn" aria-hidden="true">❦</span>
-  </footer>
+  <footer class="colo"><span class="orn" aria-hidden="true">❦</span></footer>
 </main>
 
 <noscript><p style="text-align:center"><a href="index.html">Home</a> · <a href="about.html">About</a> · <a href="merits.html">Merits</a></p></noscript>
 <script src="data.js"></script>
 <script src="site.js"></script>
+<script src="engrave.js"></script>
 <script>
 /* research. Chapters rendered from data.js; plates engraved line by line (the field is sampled once, then re-inked
    through the filter); the pulsar; the analyzer. */
@@ -290,6 +300,7 @@ const INK = [30, 26, 21], RUB = '#A1291C';
 const esc = RV.esc, md = SITE.md;
 function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const idle = f => (window.requestIdleCallback || (g => setTimeout(g, 30)))(f, { timeout: 600 });
+const seps = s => s.replace(/ · /g, '\u00a0· ');             // a separator may end a line, never start one
 const wrap180 = a => ((a % 180) + 180) % 180;
 
 /* ================= the chapters, from data.js ================= */
@@ -300,72 +311,31 @@ $('#intNow').innerHTML = md(I.now);
 const PLATE_ID = { I: 'plate1', II: 'plate2', III: 'plate3' };
 $('#paperList').innerHTML = SITE.papers.map(p => {
   const NEW = ' target="_blank" rel="noopener"';             // PDFs and outside links open in a new tab, as everywhere on the site
-  const pdf = p.pdf ? SITE.PDF + p.pdf : null, au = esc(p.authors).replace('V. Loktev', '<b>V. Loktev</b>');
-  return `<li><span class="yr">${p.year}</span><div><div class="t">${pdf ? `<a href="${pdf}"${NEW}>${p.title}</a>` : p.title}</div><p class="au">${au} · <span class="j">${esc(p.venue)}</span></p>` +
+  const pdf = p.pdf ? SITE.PDF + p.pdf : null, au = esc(p.authors).replace(/\b([A-Z])\. /g, '$1.\u00a0').replace('V.\u00a0Loktev', '<b>V.\u00a0Loktev</b>');
+  return `<li><span class="yr">${p.year}</span><div><div class="t">${pdf ? `<a href="${pdf}"${NEW}>${p.title}</a>` : p.title}</div><p class="au">${au}&nbsp;· <span class="j">${esc(p.venue)}</span></p>` +
     `<div class="mat">${pdf ? `<a href="${pdf}"${NEW}>pdf</a>` : ''}${p.ads ? `<a href="${p.ads}"${NEW}>ads</a>` : ''}${p.link ? `<a href="${p.link}"${NEW}>link</a>` : ''}${p.plate ? `<a class="xref" href="#${PLATE_ID[p.plate] || ''}">see Plate ${p.plate}</a>` : ''}</div>${p.note ? `<p class="au">${md(p.note)}</p>` : ''}</div></li>`;
 }).join('');
 $('#talkList').innerHTML = SITE.talks.map(t => {
   const m = t.material ? `<a href="${SITE.url(t.material.url)}" target="_blank" rel="noopener">${esc(t.material.label)}</a>` : '';
-  return `<li class="talk"><span class="d">${esc(t.date)}</span><div><div class="tt">${t.title}</div><div class="oc">${t.kind ? `<span class="kind">${esc(t.kind)}</span> · ` : ''}${esc(t.venue)}${t.summary ? ': ' + md(t.summary) : ''}</div>` +
+  return `<li class="talk"><span class="d">${esc(t.date)}</span><div><div class="tt">${t.title}</div><div class="oc">${t.kind ? `<span class="kind">${esc(t.kind)}</span>&nbsp;· ` : ''}${seps(esc(t.venue))}${t.summary ? ': ' + md(t.summary) : ''}</div>` +
     `${m || t.award ? `<div class="mat">${m}${t.award ? `<span class="award">${esc(t.award)}</span>` : ''}</div>` : ''}</div></li>`;
 }).join('');
 $('#pathRows').innerHTML = SITE.path.map((p, i) => `<tr data-i="${i}"${p.now ? ' class="now"' : ''}><td class="y">${esc(p.when)}</td><td class="w"><b>${esc(p.place)}</b><span>${md(p.text)}</span></td></tr>`).join('');
 $('#tocPath').textContent = SITE.path.length + ' stops';
 
-/* ================= Plate IV: views along the path ================= 
-   Each photo is re-engraved like the About portrait: wavy lines bent by the tone, cross-hatched in the shadows,
-   ink-blue on peach. The photo is sampled once per size; drawn only when the plate comes near the screen. */
+/* ================= Plate IV: views along the path, engraved like the About page's plates (engrave.js), when the plate comes near the screen ================= */
 {
-  const VINK = [43, 49, 66], VBG = [231, 196, 166];
-  const views = (SITE.views || []).map((v, k) => ({ ...v, k, row: SITE.path.findIndex(p => p.city === v.city) }));
-  const col = c => views.filter(v => v.col === c).map(v => `<figure class="view" data-k="${v.k}"><div class="vimg" style="aspect-ratio:${v.ar}"><canvas role="img" aria-label="${esc(v.alt)}"></canvas></div><figcaption><b>${esc(v.name)}</b><span>${esc(v.year)}</span></figcaption></figure>`).join('');
-  const grid = $('#views');
-  grid.innerHTML = `<div class="vcol">${col(0)}</div><div class="vcol">${col(1)}</div>`;
-  const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
-  function tones(v, w, h) {                                     // the photo, cover-cropped around its focus, as stretched luminance at w×h
-    const im = v.img, iw = im.naturalWidth, ih = im.naturalHeight, ar = w / h;
-    let sw = iw, sh = iw / ar; if (sh > ih) { sh = ih; sw = ih * ar; }
-    const sx = clamp((iw - sw) * (v.fx ?? 0.5), 0, iw - sw), sy = clamp((ih - sh) * (v.fy ?? 0.5), 0, ih - sh);
-    const tc = document.createElement('canvas'); tc.width = w; tc.height = h;
-    const x = tc.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(im, sx, sy, sw, sh, 0, 0, w, h);
-    const px = x.getImageData(0, 0, w, h).data, L = new Float32Array(w * h), hist = new Uint32Array(256);
-    for (let i = 0, k = 0; i < px.length; i += 4, k++) { const l = .299 * px[i] + .587 * px[i + 1] + .114 * px[i + 2]; L[k] = l / 255; hist[l | 0]++; }
-    let acc = 0, lo = 0, hi = 255; for (let q = 0; q < 256; q++) { acc += hist[q]; if (acc < w * h * .02) lo = q; if (acc < w * h * .94) hi = q; }
-    const g = 0.9 * (v.tone || 1);
-    for (let k = 0; k < L.length; k++) L[k] = Math.pow(clamp((L[k] - lo / 255) / Math.max(.1, (hi - lo) / 255)), g);
-    return L;
-  }
-  function engrave(v) {
-    if (!v.img) return;
-    const cv = v.cv, r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1), w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
-    if (w < 20 || (v.done === w + 'x' + h)) return; v.done = w + 'x' + h;
-    const L = tones(v, w, h);
-    cv.width = w; cv.height = h;
-    const c = cv.getContext('2d'), img = c.createImageData(w, h), d = img.data, P = 2.4 * dpr, aa = P / 2.1;
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      const k = y * w + x, l = L[k], dk = 1 - l, i = k * 4;
-      const p = (y + 4 * dpr * Math.sin(x / (34 * dpr) + v.k) + 6 * dpr * l) / P, q = (x * 0.72 + y * 0.7) / P;
-      let a = 0;
-      if (dk > 0.03) {
-        const wid = Math.min(1, Math.pow(dk, 0.92) * 1.06), t1 = Math.abs(p - Math.floor(p) - 0.5) * 2;
-        let c2 = 0; if (dk > 0.6) { const w2 = Math.min(0.85, (dk - 0.6) / 0.4 * 0.9); c2 = clamp((w2 - Math.abs(q - Math.floor(q) - 0.5) * 2) * aa + 0.5); }
-        a = Math.max(clamp((wid - t1) * aa + 0.5), c2);
-      }
-      d[i] = VBG[0] + (VINK[0] - VBG[0]) * a; d[i + 1] = VBG[1] + (VINK[1] - VBG[1]) * a; d[i + 2] = VBG[2] + (VINK[2] - VBG[2]) * a; d[i + 3] = 255;
-    }
-    c.putImageData(img, 0, 0);
-  }
-  for (const v of views) v.cv = grid.querySelector(`.view[data-k="${v.k}"] canvas`);
-  let started = false;
-  const start = () => { if (started) return; started = true;
-    for (const v of views) loadImg(v.src).then(im => { v.img = im; engrave(v); }).catch(() => { const im = document.createElement('img'); im.src = v.src; im.alt = v.alt; v.cv.replaceWith(im); }); };
-  const vio = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { start(); vio.disconnect(); } }, { rootMargin: '600px 0px' });
-  vio.observe(grid);
-  let vt = 0; addEventListener('resize', () => { clearTimeout(vt); vt = setTimeout(() => views.forEach(engrave), 200); });
-  // a view and its row in the table light up together
+  const views = SITE.views, grid = $('#views');
+  const fig = (v, k) => `<figure class="view" data-k="${k}"><div class="vimg" style="aspect-ratio:${v.ar}"><canvas role="img" aria-label="${esc(v.alt)}"></canvas></div><figcaption><b>${esc(v.name)}</b><span>${esc(v.year)}</span></figcaption></figure>`;
+  grid.innerHTML = [0, 1].map(c => `<div class="vcol">${views.map((v, k) => v.col === c ? fig(v, k) : '').join('')}</div>`).join('');
+  const io = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; io.disconnect();
+    $$('.view', grid).forEach(f => { const k = +f.dataset.k, v = views[k]; RV.engraving($('canvas', f), v.src, { fx: v.fx, fy: v.fy, tone: v.tone, white: 0.94, pitch: 2.4, wave: [4, 34, k] }); });
+  }, { rootMargin: '600px 0px' });
+  io.observe(grid);
+  // a photo under the cursor marks its row in the table
   const rows = $$('#pathRows tr');
-  const lite = (k, on) => { const v = views[k]; if (v && rows[v.row]) rows[v.row].classList.toggle('lit', on); };   // a photo under the cursor marks its row
-  $$('.view', grid).forEach(f => { const k = +f.dataset.k; f.addEventListener('pointerenter', () => lite(k, true)); f.addEventListener('pointerleave', () => lite(k, false)); });
+  $$('.view', grid).forEach(f => { const row = rows[SITE.path.findIndex(p => p.city === views[+f.dataset.k].city)]; if (!row) return;
+    f.addEventListener('pointerenter', () => row.classList.add('lit')); f.addEventListener('pointerleave', () => row.classList.remove('lit')); });
 }
 // epigraphs: quiet lines before their chapters. Above each, a row of red strokes like the plates' — drawn along
 // the plane of polarization of the ink below, so the dial should be turned to match them
@@ -377,9 +347,11 @@ function polRow(ang) {
 }
 const EPI = SITE.epigraphs.map(e => {
   const sec = document.getElementById(e.before); if (!sec) return null;
-  const el = document.createElement('aside'); el.className = 'epi'; el.setAttribute('aria-label', 'Epigraph');
+  const el = document.createElement('div'); el.className = 'epi'; el.setAttribute('role', 'note'); el.setAttribute('aria-label', 'Epigraph');
   el.innerHTML = polRow(e.revealAngle) + `<p>${esc(e.text)}</p>`; sec.parentNode.insertBefore(el, sec); return { el, ang: e.revealAngle };
 }).filter(Boolean);
+RV.keep($('main')); RV.runningHead($('#rhNav'));
+document.documentElement.classList.remove('filling');       // the text is all in place
 
 /* ================= the analyzer: one filter, one angle θ for the page (0° = horizontal, counter-clockwise) ================= */
 const AN = { th: 0, on: false, spin: false };
@@ -719,7 +691,7 @@ const Disc = {
   cv: $('#figDisc canvas'), kind: 'disc',
   params: () => ({ a: DISC.a, i: DISC.i }),
   build(draft) { const Z = sizeCanvas(this.cv, draft); if (!Z) return false; this.Z = Z; this.req = ++wkSeq; this.apply(discCompute(Z.w, Z.h, Z.dpr, this.params())); return true; },
-  apply(R) { this.F = R.F; this.st = R.st; this.P = R.P; this.maxL = R.maxL; $('#discVal').innerHTML = `the disc's inner edge, the ISCO: <i>r</i> = ${iscoM(R.spin).toFixed(2)} <i>GM</i>/<i>c</i>²`; },
+  apply(R) { this.F = R.F; this.st = R.st; this.P = R.P; this.maxL = R.maxL; $('#discVal').innerHTML = `the disc’s inner edge, the ISCO: <i>r</i> = ${iscoM(R.spin).toFixed(2)} <i>GM</i>/<i>c</i>²`; },
   draw() { const c = this.cv.getContext('2d'); ink(c, this.F, this.P, 4); strokes(c, this.st, this.Z.dpr, this.maxL); }
 };
 
@@ -929,14 +901,12 @@ sI.addEventListener('input', upd); sT.addEventListener('input', upd);
   el.addEventListener('pointerup', () => { scrub = false; }); el.addEventListener('pointercancel', () => { scrub = false; }); }
 let rt = 0, lastW = innerWidth;
 addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { SPH = null; drawDyn(); if (Math.abs(innerWidth - lastW) < 2) return; lastW = innerWidth; for (const p of [...built]) buildFull(p, () => drawP(p)); }, 200); });
-(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => { rvmKey = ''; upd(); });
+const LETTERING = ['italic 500', 'italic 600'].map(s => s + ' 14px "Cormorant Garamond"');   // canvases don't fetch a face by themselves in time: ask for it
+(document.fonts ? Promise.all(LETTERING.map(f => document.fonts.load(f))).catch(() => {}) : Promise.resolve()).then(() => { rvmKey = ''; upd(); });
 try { const s = JSON.parse(sessionStorage.getItem('rv.an') || 'null'); if (s) { AN.th = s[0]; AN.on = s[1]; } } catch (e) {}
 setAn(AN.th, AN.on);
 
-/* sub-navigation: mark the chapter in view */
-const navA = $$('#rhNav a');
-const spy = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) navA.forEach(a => { const on = a.getAttribute('href') === '#' + en.target.id; a.setAttribute('aria-current', on); if (on && innerWidth < 760) a.parentNode.scrollTo({ left: a.offsetLeft - 30, behavior: RM() ? 'auto' : 'smooth' }); }); }), { rootMargin: '-40% 0px -55% 0px' });
-$$('section.ch').forEach(s => spy.observe(s));
+
 
 /* commands for this page */
 RV.register('analyzer', a => {
